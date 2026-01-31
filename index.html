@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator IMT & Nutrisi</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Kalkulator IMT & Nutrisi</h1>
+            <p class="subtitle">Hitung Indeks Massa Tubuh dan kebutuhan nutrisi harian Anda</p>
+        </header>
+        
+        <div class="tabs">
+            <div class="tab active" onclick="switchTab('imt')">Kalkulator IMT</div>
+            <div class="tab" onclick="switchTab('nutrisi')">Kebutuhan Nutrisi</div>
+            <div class="tab" onclick="switchTab('kalender')">Kalender Kesehatan</div>
+        </div>
+        
+        <div class="tab-content active" id="imt-tab">
+            <div class="main-content">
+                <div class="card">
+                    <h2>Hitung IMT</h2>
+                    
+                    <div class="input-group">
+                        <label for="berat">Berat Badan (kg):</label>
+                        <input type="number" id="berat" placeholder="Masukkan berat badan (kg)" min="1" step="0.1">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="tinggi">Tinggi Badan (cm):</label>
+                        <input type="number" id="tinggi" placeholder="Masukkan tinggi badan (cm)" min="50" step="0.1">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="usia">Usia (tahun):</label>
+                        <input type="number" id="usia" placeholder="Masukkan usia" min="1" max="120">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="jenis-kelamin">Jenis Kelamin:</label>
+                        <select id="jenis-kelamin">
+                            <option value="laki">Laki-laki</option>
+                            <option value="perempuan">Perempuan</option>
+                        </select>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="aktivitas">Tingkat Aktivitas:</label>
+                        <select id="aktivitas">
+                            <option value="1.2">Sedentari (minim aktivitas)</option>
+                            <option value="1.375">Ringan (olahraga 1-3x/minggu)</option>
+                            <option value="1.55">Sedang (olahraga 3-5x/minggu)</option>
+                            <option value="1.725">Tinggi (olahraga 6-7x/minggu)</option>
+                            <option value="1.9">Sangat Tinggi (atlet)</option>
+                        </select>
+                    </div>
+                    
+                    <button onclick="hitungIMT()">Hitung IMT & Kebutuhan Kalori</button>
+                    
+                    <div id="hasil" class="result">
+                        <h3>Hasil Perhitungan IMT</h3>
+                        <div id="imtValue" class="imt-value">-</div>
+                        <div id="kategori" class="kategori">-</div>
+                        
+                        <div class="nutrisi-result">
+                            <h4>Kebutuhan Kalori Harian:</h4>
+                            <div class="nutrisi-item">
+                                <span>BMR (Basal Metabolic Rate):</span>
+                                <span id="bmr-value" class="nutrisi-value">-</span>
+                            </div>
+                            <div class="nutrisi-item">
+                                <span>TDEE (Total Daily Energy Expenditure):</span>
+                                <span id="tdee-value" class="nutrisi-value">-</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="info-box">
+                        <h4>Kategori IMT</h4>
+                        <table>
+                            <tr>
+                                <th>Kategori</th>
+                                <th>Nilai IMT</th>
+                                <th>Rekomendasi</th>
+                            </tr>
+                            <tr>
+                                <td>Kurus</td>
+                                <td>Kurang dari 18.5</td>
+                                <td>Perbanyak asupan kalori & protein</td>
+                            </tr>
+                            <tr>
+                                <td>Normal</td>
+                                <td>18.5 - 24.9</td>
+                                <td>Pertahankan pola makan sehat</td>
+                            </tr>
+                            <tr>
+                                <td>Gemuk</td>
+                                <td>25 - 29.9</td>
+                                <td>Kurangi kalori, tingkatkan aktivitas</td>
+                            </tr>
+                            <tr>
+                                <td>Obesitas</td>
+                                <td>30 atau lebih</td>
+                                <td>Konsultasi dengan ahli gizi</td>
+                            </tr>
+                        </table>
+                    </div>
+                    
+                    <div class="info-box">
+                        <h4>Tips Kesehatan</h4>
+                        <ul style="padding-left: 20px; margin-top: 10px;">
+                            <li>Minum air putih minimal 8 gelas per hari</li>
+                            <li>Konsumsi buah dan sayuran setiap hari</li>
+                            <li>Lakukan aktivitas fisik minimal 30 menit per hari</li>
+                            <li>Batasi konsumsi gula dan garam</li>
+                            <li>Istirahat yang cukup (7-8 jam per hari)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="tab-content" id="nutrisi-tab">
+            <div class="card">
+                <h2>Kebutuhan Nutrisi Harian</h2>
+                <p>Hasil perhitungan nutrisi akan muncul setelah Anda menghitung IMT</p>
+                
+                <div id="detail-nutrisi" class="result">
+                    <h3>Rincian Kebutuhan Nutrisi Harian</h3>
+                    
+                    <div class="nutrisi-item">
+                        <span>Protein:</span>
+                        <span id="protein-value" class="nutrisi-value">-</span>
+                    </div>
+                    <div class="nutrisi-item">
+                        <span>Karbohidrat:</span>
+                        <span id="karbohidrat-value" class="nutrisi-value">-</span>
+                    </div>
+                    <div class="nutrisi-item">
+                        <span>Lemak:</span>
+                        <span id="lemak-value" class="nutrisi-value">-</span>
+                    </div>
+                    
+                    <div class="info-box" style="margin-top: 20px;">
+                        <h4>Saran Asupan Makanan</h4>
+                        <div id="saran-makanan">
+                            <!-- Saran makanan akan diisi oleh JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button onclick="switchTab('imt')" class="back-button">Back Kalkulator IMT</button>
+        </div>
+        
+        <div class="tab-content" id="kalender-tab">
+            <div class="card calendar-container">
+                <h2>Kalender Kesehatan</h2>
+                <p>Jadwal dan saran aktivitas kesehatan bulanan</p>
+                
+                <div class="calendar-header">
+                    <button class="calendar-nav" id="prev-month">&lt; Bulan Sebelumnya</button>
+                    <h3 id="current-month">Bulan Tahun</h3>
+                    <button class="calendar-nav" id="next-month">Bulan Berikutnya &gt;</button>
+                </div>
+                
+                <div class="calendar" id="calendar">
+                    <!-- Kalender akan diisi oleh JavaScript -->
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            Kalkulator IMT & Nutrisi &copy; 2023 - Untuk konsultasi kesehatan, hubungi ahli gizi atau dokter
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
